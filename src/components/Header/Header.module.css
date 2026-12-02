@@ -1,85 +1,372 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 32px;
-  height: 90px;
+  padding: 0 48px;
+}
+
+.headerInner {
+  min-height: 84px;
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  gap: 28px;
 }
 
-.logo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-}
+/* Логотип */
 
-.name {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 0.9;
-  color: #ffffff;
+.brand {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text);
   text-decoration: none;
-  opacity: 0.95;
+  white-space: nowrap;
+  transition: color var(--transition);
 }
 
-.logoname {
-  font-family: "Inter", sans-serif;
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  color: #ffffff;
-  /* color: rgba(255, 255, 255, 0.5); */
-  text-transform: uppercase;
-  text-decoration: none;
-  margin: 0;
+.brand:hover {
+  color: var(--color-primary);
 }
 
-.navwrap {
-  display: flex;
-  flex-direction: row;
-  gap: 40px;
-}
+/* Навігація */
 
-.navlink {
-  font-family: "Inter", sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #ffffff;
-  /* color: rgba(255, 255, 255, 0.75); */
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.navlink:hover {
-  /* color: #ffffff; */
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.phonenumberwrap {
+.nav {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 1.8vw, 26px);
 }
 
-.phonenumber {
-  display: inline-block;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  background-color: transparent;
-  color: #ffffff;
+.nav a {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: all 0.3s ease;
+  white-space: nowrap;
+  transition: color var(--transition);
 }
 
-.phonenumber:hover {
+.nav a:not(.navCta)::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-primary);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.nav a:not(.navCta):hover {
+  color: var(--color-primary);
+}
+
+.nav a:not(.navCta):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav .navCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 21px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--color-primary);
+  color: var(--color-inverse);
+  font-weight: 500;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.nav .navCta:hover {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-inverse);
+  transform: translateY(-1px);
+}
+
+/* Кнопки хедера */
+
+.headerActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Перемикач теми */
+
+.themeToggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
   background-color: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.themeToggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.themeToggle:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  transform: rotate(12deg);
+}
+
+.themeToggle:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Кнопка мобільного меню */
+
+.navToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.navToggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* Іконки меню: за замовчуванням тільки бургер */
+
+.navToggle .iconOpen {
+  display: block;
+}
+
+.navToggle .iconClose {
+  display: none;
+}
+
+/* Коли меню відкрите — показуємо хрестик */
+
+.navToggle[aria-expanded="true"] .iconOpen {
+  display: none;
+}
+
+.navToggle[aria-expanded="true"] .iconClose {
+  display: block;
+}
+
+/* Доступність */
+
+.brand:focus-visible,
+.nav a:focus-visible,
+.themeToggle:focus-visible,
+.navToggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Невеликі ноутбуки та планшети */
+
+@media (max-width: 1100px) {
+  .container {
+    padding: 0 30px;
+  }
+
+  .headerInner {
+    gap: 18px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .nav {
+    gap: 13px;
+  }
+
+  .nav a {
+    font-size: 12px;
+  }
+
+  .nav .navCta {
+    min-height: 40px;
+    padding: 0 15px;
+  }
+
+  .headerActions {
+    gap: 10px;
+  }
+}
+
+/* Планшети та мобільні */
+
+@media (max-width: 900px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .headerInner {
+    min-height: 76px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .headerActions {
+    margin-left: auto;
+  }
+
+  .navToggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav.navOpen {
+    display: flex;
+  }
+
+  .nav a {
+    display: block;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .nav a:not(.navCta)::after {
+    display: none;
+  }
+
+  .nav .navCta {
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--color-primary);
+  }
+}
+
+/* Невеликі телефони */
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .headerInner {
+    min-height: 70px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .headerActions {
+    gap: 8px;
+  }
+
+  .themeToggle,
+  .navToggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .themeToggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .navToggle svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* Дуже маленькі телефони */
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .headerActions {
+    gap: 6px;
+  }
+}
+
+/* Зменшення анімацій за налаштуваннями користувача */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .brand,
+  .nav a,
+  .nav .navCta,
+  .themeToggle,
+  .navToggle {
+    transition: none;
+  }
 }

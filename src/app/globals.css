@@ -1,17 +1,141 @@
 @import "tailwindcss";
-/* 
+
+/* =========================================
+   1. LIGHT THEME — DEFAULT
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-bg: #f7f8fa;
+  --color-bg-secondary: #ffffff;
+  --color-surface: #e5e9ed;
+  --color-surface-hover: #dce2e8;
+
+  /* Accent colors */
+  --color-primary: #526b85;
+  --color-primary-hover: #425b75;
+  --color-secondary: #91a4b7;
+  --color-accent-light: #eaf0f5;
+
+  /* Typography colors */
+  --color-text: #252c35;
+  --color-text-secondary: #56616d;
+  --color-text-muted: #77838f;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #dce2e8;
+  --color-border-strong: #c5cfd8;
+
+  /* Components */
+  --color-card: #ffffff;
+  --color-overlay: rgba(25, 35, 45, 0.45);
+
+  /* Typography */
+  --font-heading: var(--font-lora);
+  --font-body: var(--font-inter);
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-padding: 40px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(37, 44, 53, 0.04);
+  --shadow-md: 0 8px 24px rgba(37, 44, 53, 0.07);
+
+  /* Transitions */
+  --transition: 0.25s ease;
+}
+
+/* =========================================
+   2. DARK THEME
+========================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-bg: #171c22;
+  --color-bg-secondary: #1d242d;
+  --color-surface: #222b35;
+  --color-surface-hover: #2b3743;
+
+  /* Accent colors */
+  --color-primary: #91a4b7;
+  --color-primary-hover: #afc0d0;
+  --color-secondary: #526b85;
+  --color-accent-light: #293744;
+
+  /* Typography colors */
+  --color-text: #f1f4f7;
+  --color-text-secondary: #c0cad3;
+  --color-text-muted: #929eaa;
+  --color-text-inverse: #171c22;
+
+  /* Borders */
+  --color-border: #303b46;
+  --color-border-strong: #465462;
+
+  /* Components */
+  --color-card: #202832;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================================
+   3. GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  background: radial-gradient(
-    circle at 20% 10%,
-    #627a65 0%,
-    #556b58 50%,
-    #465749 100%
-  ) !important;
-  background-attachment: fixed !important;
-  color: #ffffff;
-  font-size: 16px;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   line-height: 1.7;
-}  */
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
 
 h1,
 h2,
@@ -19,30 +143,153 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 300;
-  color: #ffffff;
+  margin-top: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
-@layer base {
-  html,
-  body {
-    /* background: radial-gradient(
-        circle at 20% 10%,
-        #627a65 0%,
-        #556b58 50%,
-        #465749 100%
-      )
-      no-repeat fixed center center / cover !important; */
-    background: #7a8fa3;
-    background: #3a4750;
-    /* background: #415a77; */
-    /* background: #34495e; */
+p {
+  margin-top: 0;
+  color: var(--color-text-secondary);
+}
 
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.7;
-    min-height: 100vh;
-    font-family: "Roboto", serif;
+strong,
+b {
+  font-weight: 600;
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+/* =========================================
+   5. LINKS
+========================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* =========================================
+   6. BUTTONS & FORMS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input,
+textarea,
+select {
+  color: var(--color-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   7. MEDIA
+========================================= */
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================================
+   8. LISTS
+========================================= */
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+/* =========================================
+   9. ACCESSIBILITY
+========================================= */
+
+::selection {
+  background-color: var(--color-selection, #c9d7e4);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   10. SCROLLBAR
+========================================= */
+
+html {
+  scrollbar-color: var(--color-secondary) var(--color-bg);
+
+  scrollbar-width: thin;
+}
+
+/* =========================================
+   11. RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 24px;
+
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 20px;
+  }
+}
+
+/* =========================================
+   12. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

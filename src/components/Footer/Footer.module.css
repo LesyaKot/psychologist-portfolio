@@ -1,197 +1,194 @@
 .footerOuter {
   width: 100%;
-  background: transparent;
-  padding-top: 100px;
-  margin-top: 80px;
+  background: #332f2a;
+  background: #a99b87;
+  color: #f5f1e8;
+  padding: 80px 60px 30px;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 40px;
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 80px;
 }
 
-@media (min-width: 768px) {
-  .container {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .leftSide {
-    flex: 0 0 450px;
-  }
-
-  .rightSide {
-    flex: 0 0 500px;
-  }
+.leftSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
 }
 
 .title {
-  font-size: 50px;
-  font-weight: 150;
-  line-height: 1.15;
-  color: #ffffff;
-  margin-bottom: 24px;
-  margin-top: 0;
+  max-width: 700px;
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #f5f1e8;
 }
 
 .italicRow {
   font-style: italic;
+  color: #c5b8a5;
 }
 
-.subtitle {
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 22px;
+  background: #777d6b;
+  /* background: #64788a; */
+  /* background: #965b68; */
+  color: #fff;
+  font-family: "Roboto", sans-serif;
   font-size: 15px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: #f5f5f0;
-  opacity: 0.75;
-  margin-bottom: 40px;
-  max-width: 380px;
-}
-
-.contactsBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.contactLink {
-  font-size: 15px;
-  font-weight: 300;
-  color: #ffffff;
   text-decoration: none;
-  opacity: 0.85;
-  transition: opacity 0.3s ease;
-  align-self: flex-start;
+  border-radius: 8px;
+  transition: background 0.3s ease;
 }
 
-.contactLink:hover {
-  opacity: 1;
+.button:hover {
+  background: #929984;
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
+.rightSide {
   width: 100%;
-}
-
-.inputGroup {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.underlineInput {
-  width: 100%;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 12px 0;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 300;
-  transition: border-color 0.3s ease;
-}
-
-.underlineInput:focus {
-  outline: none;
-  border-bottom-color: rgba(255, 255, 255, 0.7);
-}
-
-.underlineInput::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.submitBtn {
-  font-family: "Cormorant Garamond", serif;
-  align-self: flex-start;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 12px 0;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-  margin-top: 12px;
-}
-
-.submitBtn:hover {
-  opacity: 0.8;
-}
-
-.successMessage {
-  text-align: left;
-  animation: fadeIn 0.5s ease forwards;
-}
-
-.successCheck {
-  font-size: 32px;
-  color: #ffffff;
-  margin-bottom: 16px;
-}
-
-.successMessage h3 {
-  font-size: 24px;
-  font-weight: 300;
-  margin-bottom: 12px;
-}
-
-.successMessage p {
-  font-size: 14px;
-  color: #f5f5f0;
-  opacity: 0.8;
-}
-
-.resetBtn {
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  text-decoration: underline;
-  font-size: 13px;
-  cursor: pointer;
-  padding: 0;
-  margin-top: 24px;
-}
-
-.errorText {
-  color: #ff8888;
-  font-size: 12px;
-  margin-top: 6px;
 }
 
 .bottomBar {
-  width: 100%;
-  background-color: #405243;
-  padding: 24px 40px;
-  margin-top: 100px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(245, 241, 232, 0.2);
 }
 
-.bottomBar p {
-  max-width: 1200px;
-  margin: 0 auto;
-  font-size: 11px;
+.bottomBar p,
+.bottomBar a {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.5);
-  text-align: center;
+  color: #d0c8bb;
+  /* color: #f5f1e8; */
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+.bottomBar a:hover {
+  color: #fff;
+}
+
+/* Великі десктопи */
+
+@media (min-width: 1441px) {
+  .footerOuter {
+    padding-left: 80px;
+    padding-right: 80px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+/* Ноутбуки та невеликі десктопи */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .footerOuter {
+    padding: 75px 40px 25px;
+  }
+
+  .container {
+    gap: 65px;
+  }
+
+  .bottomBar {
+    gap: 15px;
+  }
+}
+
+/* Планшети */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footerOuter {
+    padding: 70px 35px 25px;
+  }
+
+  .container {
+    gap: 60px;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+
+  .bottomBar {
+    justify-content: flex-start;
+    gap: 20px 35px;
+  }
+
+  .bottomBar p,
+  .bottomBar a {
+    font-size: 12px;
+  }
+}
+
+/* Мобільні */
+
+@media (max-width: 767px) {
+  .footerOuter {
+    padding: 60px 22px 25px;
+  }
+
+  .container {
+    gap: 55px;
+  }
+
+  .leftSide {
+    gap: 25px;
+  }
+
+  .title {
+    font-size: clamp(44px, 11vw, 60px);
+    line-height: 1.08;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+    font-size: 14px;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  .bottomBar p,
+  .bottomBar a {
+    font-size: 12px;
+  }
+}
+
+/* Дуже маленькі екрани */
+
+@media (max-width: 380px) {
+  .footerOuter {
+    padding: 50px 16px 22px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .container {
+    gap: 45px;
   }
 }

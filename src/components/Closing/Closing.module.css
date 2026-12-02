@@ -1,0 +1,122 @@
+.closing {
+  padding: 110px 30px;
+  background: #e7ded0;
+  color: #332f2a;
+}
+
+.content {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.closing h2 {
+  margin: 0 0 35px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #332f2a;
+}
+
+.closing p {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  font-family: "Roboto", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #514a40;
+}
+
+.closing .signature {
+  margin-top: 30px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: #332f2a;
+}
+
+.contactLinks {
+  margin-top: 35px;
+}
+
+.button {
+  display: inline-block;
+  min-width: 220px;
+  padding: 15px 30px;
+  background: #777d6b;
+  color: #fff;
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 2px;
+  transition: background 0.3s ease;
+}
+
+.button:hover {
+  background: #626956;
+}
+
+/* Планшети */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .closing {
+    padding: 85px 30px;
+  }
+
+  .closing h2 {
+    font-size: 42px;
+  }
+
+  .closing p {
+    font-size: 16px;
+  }
+}
+
+/* Мобільні */
+
+@media (max-width: 767px) {
+  .closing {
+    padding: 70px 20px;
+  }
+
+  .closing h2 {
+    margin-bottom: 25px;
+    font-size: 34px;
+  }
+
+  .closing p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .closing .signature {
+    margin-top: 25px;
+    font-size: 23px;
+  }
+
+  .contactLinks {
+    margin-top: 28px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+  }
+}
+
+/* Маленькі мобільні */
+
+@media (max-width: 380px) {
+  .closing {
+    padding: 60px 16px;
+  }
+
+  .closing h2 {
+    font-size: 30px;
+  }
+}
