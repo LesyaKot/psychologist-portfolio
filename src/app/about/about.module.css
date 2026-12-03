@@ -1,80 +1,155 @@
 .container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 30px 20px;
-  min-height: calc(100vh - 90px);
-  display: flex;
-  align-items: center;
+  padding: 132px 40px 100px;
 }
 
 .contentGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
 }
 
-.textBlock {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.paragraph {
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.6;
-  /* color: #ffffff; */
-  margin: 0;
-  text-align: justify;
-  -webkit-hyphens: auto;
-  -ms-hyphens: auto;
-  hyphens: auto;
-}
+/* Фотографія */
 
 .imageWrapper {
+  position: relative;
   width: 100%;
-  max-width: 100%;
-  display: flex;
-  justify-content: center;
+  max-width: 380px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--color-surface);
 }
 
 .photo {
+  display: block;
   width: 100%;
   height: auto;
-  max-width: 380px;
-  border-radius: 24px;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
   object-fit: cover;
-  object-position: center 10%;
+  object-position: center top;
+  transition: transform 0.6s ease;
 }
 
-@media (min-width: 992px) {
+.imageWrapper:hover .photo {
+  transform: scale(1.025);
+}
+
+/* Текстовий блок */
+
+.textBlock {
+  width: 100%;
+  max-width: 660px;
+  min-width: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.paragraph {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.15vw, 18px);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  text-align: left;
+  overflow-wrap: break-word;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Планшети та невеликі ноутбуки */
+
+@media (max-width: 900px) {
   .container {
-    padding: 30px 40px;
+    padding: 116px 30px 80px;
   }
 
   .contentGrid {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 64px;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    gap: 40px;
   }
 
-  .textBlock {
-    flex: 0 0 58%;
-    max-width: 58%;
+  .paragraph {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+/* Компактні планшети та великі телефони */
+
+@media (max-width: 680px) {
+  .container {
+    padding: 108px 24px 64px;
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .imageWrapper {
-    flex: 0 0 35%;
-    max-width: 35%;
-    display: block;
+    width: 100%;
+    max-width: 340px;
   }
 
+  .textBlock {
+    max-width: 100%;
+  }
+
+  .paragraph {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+/* Мобільні телефони */
+
+@media (max-width: 480px) {
+  .container {
+    padding: 96px 20px 52px;
+  }
+
+  .contentGrid {
+    gap: 28px;
+  }
+
+  .imageWrapper {
+    max-width: 100%;
+  }
+
+  .paragraph {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+/* Дуже маленькі екрани */
+
+@media (max-width: 360px) {
+  .container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .paragraph {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
+
+/* Налаштування анімацій */
+
+@media (prefers-reduced-motion: reduce) {
   .photo {
-    width: 380px !important;
-    height: 440px !important;
+    transition: none;
+  }
+
+  .imageWrapper:hover .photo {
+    transform: none;
   }
 }

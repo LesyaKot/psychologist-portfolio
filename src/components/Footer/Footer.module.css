@@ -1,18 +1,23 @@
 .footerOuter {
   width: 100%;
-  background: #332f2a;
-  background: #a99b87;
-  color: #f5f1e8;
-  padding: 80px 60px 30px;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
 .container {
+  width: 100%;
   max-width: 1440px;
   margin: 0 auto;
+  padding: 76px 48px 28px;
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: 72px;
 }
+
+/* Верхня частина футера */
 
 .leftSide {
   display: flex;
@@ -22,39 +27,62 @@
 }
 
 .title {
-  max-width: 700px;
+  max-width: 650px;
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(52px, 7vw, 88px);
-  font-weight: 300;
-  line-height: 1.05;
-  color: #f5f1e8;
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
 }
 
 .italicRow {
+  display: inline-block;
   font-style: italic;
-  color: #c5b8a5;
+  color: var(--color-primary);
 }
 
-.button {
+/* Іконка Telegram */
+
+.telegramLink {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  padding: 18px 22px;
-  background: #777d6b;
-  /* background: #64788a; */
-  /* background: #965b68; */
-  color: #fff;
-  font-family: "Roboto", sans-serif;
-  font-size: 15px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-primary);
   text-decoration: none;
-  border-radius: 8px;
-  transition: background 0.3s ease;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
-.button:hover {
-  background: #929984;
+.telegramIcon {
+  display: block;
+  width: 19px;
+  height: 19px;
 }
+
+.telegramLink:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-inverse);
+  transform: translateY(-2px);
+}
+
+.telegramLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Нижня частина футера */
 
 .rightSide {
   width: 100%;
@@ -65,130 +93,114 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(245, 241, 232, 0.2);
+  gap: 18px 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
 }
 
-.bottomBar p,
-.bottomBar a {
+.bottomBar p {
   margin: 0;
-  font-family: "Roboto", sans-serif;
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+}
+
+.bottomBar a {
+  font-family: var(--font-body);
+  font-size: 13px;
   font-weight: 400;
-  color: #d0c8bb;
-  /* color: #f5f1e8; */
+  line-height: 1.6;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color var(--transition);
 }
 
 .bottomBar a:hover {
-  color: #fff;
-}
-
-/* Великі десктопи */
-
-@media (min-width: 1441px) {
-  .footerOuter {
-    padding-left: 80px;
-    padding-right: 80px;
-  }
-}
-
-/* Ноутбуки та невеликі десктопи */
-
-@media (min-width: 1024px) and (max-width: 1280px) {
-  .footerOuter {
-    padding: 75px 40px 25px;
-  }
-
-  .container {
-    gap: 65px;
-  }
-
-  .bottomBar {
-    gap: 15px;
-  }
+  color: var(--color-primary);
 }
 
 /* Планшети */
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .footerOuter {
-    padding: 70px 35px 25px;
-  }
-
+@media (max-width: 900px) {
   .container {
-    gap: 60px;
+    padding: 64px 30px 26px;
+    gap: 58px;
   }
 
   .title {
-    font-size: 64px;
+    font-size: clamp(42px, 7vw, 64px);
   }
 
   .bottomBar {
     justify-content: flex-start;
-    gap: 20px 35px;
-  }
-
-  .bottomBar p,
-  .bottomBar a {
-    font-size: 12px;
+    gap: 16px 28px;
   }
 }
 
-/* Мобільні */
+/* Мобільні пристрої */
 
-@media (max-width: 767px) {
-  .footerOuter {
-    padding: 60px 22px 25px;
-  }
-
+@media (max-width: 600px) {
   .container {
-    gap: 55px;
+    padding: 54px 24px 24px;
+    gap: 48px;
   }
 
   .leftSide {
-    gap: 25px;
+    gap: 24px;
   }
 
   .title {
-    font-size: clamp(44px, 11vw, 60px);
-    line-height: 1.08;
+    font-size: clamp(40px, 10vw, 54px);
   }
 
   .button {
-    width: 100%;
-    max-width: 320px;
-    padding: 15px 20px;
-    font-size: 14px;
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 13px;
   }
 
   .bottomBar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 15px;
     padding-top: 22px;
   }
 
-  .bottomBar p,
+  .bottomBar p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
   .bottomBar a {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
-/* Дуже маленькі екрани */
+/* Дуже маленькі телефони */
 
-@media (max-width: 380px) {
-  .footerOuter {
-    padding: 50px 16px 22px;
+@media (max-width: 360px) {
+  .container {
+    padding-right: 18px;
+    padding-left: 18px;
   }
 
   .title {
-    font-size: 42px;
+    font-size: 38px;
+  }
+}
+
+/* Налаштування анімацій */
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .bottomBar a {
+    transition: none;
   }
 
-  .container {
-    gap: 45px;
+  .button:hover {
+    transform: none;
   }
 }

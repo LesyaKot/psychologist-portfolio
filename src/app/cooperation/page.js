@@ -1,3 +1,5 @@
+import css from "./cooperation.module.css";
+
 const conditions = [
   {
     title: "Принципи психологічної роботи",
@@ -81,37 +83,45 @@ const conditions = [
 
 export default function CooperationPage() {
   return (
-    <main className="cooperation">
-      <div className="cooperation__container">
-        <header className="cooperation__header">
-          <h1>Умови співпраці</h1>
+    <main className={css.cooperation}>
+      <div className={css.container}>
+        <header className={css.header}>
+          <h1 className={css.pageTitle}>Умови співпраці</h1>
 
-          <p>
-            Психологічна робота — це спільний процес, який потребує часу,
-            довіри, відкритості та відповідальності обох сторін. Для мене
-            важливо, щоб наша взаємодія відбувалася у безпечному, поважному
-            просторі, де ви можете бути собою, говорити про те, що турбує,
-            досліджувати власні переживання та поступово знаходити відповіді на
-            важливі для вас запитання.
-          </p>
+          <div className={css.introduction}>
+            <p>
+              Психологічна робота — це спільний процес, який потребує часу,
+              довіри, відкритості та відповідальності обох сторін. Для мене
+              важливо, щоб наша взаємодія відбувалася у безпечному, поважному
+              просторі, де ви можете бути собою, говорити про те, що турбує,
+              досліджувати власні переживання та поступово знаходити відповіді
+              на важливі для вас запитання.
+            </p>
 
-          <p>
-            Щоб наша співпраця була зрозумілою та комфортною, пропоную
-            ознайомитися з її основними умовами.
-          </p>
+            <p>
+              Щоб наша співпраця була зрозумілою та комфортною, пропоную
+              ознайомитися з її основними умовами.
+            </p>
+          </div>
         </header>
 
-        <div className="cooperation__content">
+        <div className={css.conditions}>
           {conditions.map((condition, index) => (
-            <section className="cooperation__section" key={condition.title}>
-              <span className="cooperation__number">{index + 1}.</span>
+            <section className={css.condition} key={condition.title}>
+              <span className={css.number}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-              <div className="cooperation__section-content">
-                <h2>{condition.title}</h2>
+              <div className={css.conditionContent}>
+                <h2 className={css.conditionTitle}>{condition.title}</h2>
 
-                {condition.text.map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex}>{paragraph}</p>
-                ))}
+                <div className={css.paragraphs}>
+                  {condition.text.map((paragraph, paragraphIndex) => (
+                    <p className={css.paragraph} key={paragraphIndex}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
             </section>
           ))}

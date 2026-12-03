@@ -1,0 +1,124 @@
+.section {
+  width: 100%;
+  padding: 112px 48px 120px;
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.headerBlock {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(48px, 8vw, 120px);
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.mainTitle {
+  position: relative;
+  margin: 0;
+  padding-top: 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+}
+
+.mainSubtitle {
+  max-width: 780px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 88px 32px 96px;
+  }
+
+  .headerBlock {
+    grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.5fr);
+    gap: 40px;
+  }
+
+  .mainTitle {
+    font-size: clamp(36px, 5vw, 48px);
+  }
+
+  .mainSubtitle {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 76px 28px 80px;
+  }
+
+  .headerBlock {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mainTitle {
+    font-size: 42px;
+  }
+
+  .mainTitle::after {
+    margin-top: 18px;
+  }
+
+  .mainSubtitle {
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 64px 20px 68px;
+  }
+
+  .headerBlock {
+    gap: 24px;
+  }
+
+  .mainTitle {
+    font-size: 36px;
+  }
+
+  .mainSubtitle {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 360px) {
+  .section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .mainTitle {
+    font-size: 33px;
+  }
+
+  .mainSubtitle {
+    font-size: 14px;
+  }
+}
