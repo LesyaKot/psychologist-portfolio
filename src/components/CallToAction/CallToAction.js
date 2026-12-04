@@ -1,4 +1,3 @@
-import Link from "next/link";
 import css from "./CallToAction.module.css";
 
 export default function CallToAction() {
@@ -10,12 +9,16 @@ export default function CallToAction() {
           дозволити собі бути собою».
         </blockquote>
 
-        <div className={css.divider}></div>
-
         <div className={css.btnWrapper}>
-          <Link href="/contact" className={css.btn}>
-            Записатись на сесію →
-          </Link>
+          <a
+            href="https://t.me/TetianaK_psychologist"
+            className={css.btn}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Записатися на сесію
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>

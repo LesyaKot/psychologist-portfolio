@@ -9,7 +9,8 @@ export default function Closing() {
       aria-labelledby="contacts-title"
     >
       <div className={css.content}>
-        <h2>На завершення</h2>
+        <p className={css.subtitle}>На завершення</p>
+        {/* <h2>На завершення</h2> */}
 
         <p>
           Я вірю, що психологічна робота починається з можливості бути почутим і
@@ -22,7 +23,7 @@ export default function Closing() {
 
         <p className={css.signature}>Дякую за довіру.</p>
 
-        <div className={css.contactLinks}>
+        {/* <div className={css.contactLinks}>
           <a
             className={css.button}
             href="https://t.me/TetianaK_psychologist"
@@ -31,7 +32,7 @@ export default function Closing() {
           >
             Написати в Telegram
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

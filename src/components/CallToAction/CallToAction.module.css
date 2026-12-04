@@ -1,57 +1,118 @@
 .section {
   width: 100%;
-  background-color: #faf9f6;
-  padding: 240px 0;
+  padding: 104px var(--container-padding) 112px;
+  background-color: var(--color-bg-secondary);
+  transition: background-color var(--transition);
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .quote {
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 300;
-  line-height: 1.35;
-  color: #2c302d !important;
-  max-width: 750px;
+  max-width: 850px;
   margin: 0;
-}
-
-.divider {
-  width: 60px;
-  height: 1px;
-  background-color: rgba(85, 107, 88, 0.3);
-  margin: 36px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .btnWrapper {
   display: flex;
   justify-content: center;
+  width: 100%;
+  margin-top: 32px;
 }
 
 .btn {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #556b58;
-  background-color: transparent;
-  border: 1px solid rgba(85, 107, 88, 0.3);
-  border-radius: 50px;
-  padding: 16px 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 6px 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: color var(--transition);
 }
 
 .btn:hover {
-  background-color: #556b58;
-  color: #ffffff;
-  border-color: #556b58;
+  color: var(--color-primary);
+}
+
+.btn span {
+  font-size: 18px;
+  transition: transform var(--transition);
+}
+
+.btn:hover span {
+  transform: translateX(4px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .quote {
+    max-width: 760px;
+    font-size: clamp(28px, 4vw, 38px);
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding-top: 76px;
+    padding-bottom: 80px;
+  }
+
+  .quote {
+    font-size: 30px;
+    line-height: 1.5;
+  }
+
+  .btnWrapper {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-top: 64px;
+    padding-bottom: 68px;
+  }
+
+  .quote {
+    font-size: 25px;
+    line-height: 1.5;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .quote {
+    font-size: 23px;
+  }
 }

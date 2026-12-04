@@ -4,7 +4,8 @@ export default function WorkWith() {
   return (
     <section className={css.section}>
       <div className={css.content}>
-        <h2 className={css.title} id="work-title">
+        <p className={css.subtitle}>Запити</p>
+        <h2 className={css.title} id="work-with">
           З чим я працюю
         </h2>
 

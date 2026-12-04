@@ -1,0 +1,135 @@
+.section {
+  width: 100%;
+  /* padding: 104px var(--container-padding) 112px; */
+  padding: 112px 48px 120px;
+  background-color: var(--color-bg-secondary);
+  transition: background-color var(--transition);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.subtitle {
+  width: 100%;
+  align-self: flex-start;
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+/* .quote {
+  width: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.95;
+  text-align: justify;
+  hyphens: auto;
+} */
+
+.quote {
+  width: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.95;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.btnWrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 38px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 6px 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.btn:hover {
+  color: var(--color-primary);
+}
+
+.btn span {
+  font-size: 18px;
+  transition: transform var(--transition);
+}
+
+.btn:hover span {
+  transform: translateX(4px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .quote {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding-top: 76px;
+    padding-bottom: 80px;
+  }
+
+  .quote {
+    text-align: left;
+    line-height: 1.85;
+  }
+
+  .btnWrapper {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-top: 64px;
+    padding-bottom: 68px;
+  }
+
+  .quote {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}

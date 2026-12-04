@@ -83,7 +83,7 @@ const conditions = [
 
 export default function CooperationPage() {
   return (
-    <main className={css.cooperation}>
+    <main className={css.cooperation} id="cooperation">
       <div className={css.container}>
         <header className={css.header}>
           <h1 className={css.pageTitle}>Умови співпраці</h1>

@@ -27,9 +27,9 @@ export default function Footer() {
               </svg>
             </a>
 
-            <Link href="/faq">Поширені запитання</Link>
+            <Link href="/#faq">Поширені запитання</Link>
 
-            <Link href="/terms">Умови співпраці</Link>
+            <Link href="/cooperation">Умови співпраці</Link>
           </div>
         </div>
       </div>

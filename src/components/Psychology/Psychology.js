@@ -1,10 +1,10 @@
-import Link from "next/link";
-import css from "./CallToAction.module.css";
+import css from "./Psychology.module.css";
 
-export default function CallToAction() {
+export default function Psychology() {
   return (
     <section className={css.section}>
       <div className={css.container}>
+        <p className={css.subtitle}>Про психотерапію</p>
         <blockquote className={css.quote}>
           Психотерапія — це простір, у якому можна уважніше прислухатися до
           себе, краще зрозуміти свої почуття, потреби та переживання, дослідити
@@ -16,16 +16,8 @@ export default function CallToAction() {
           допомагає краще розуміти себе, знаходити внутрішню опору, робити
           усвідомлений вибір і змінювати те, що раніше здавалося незмінним. Це
           шлях до глибшого розуміння себе та можливості жити інакше — у власному
-          темпі, з увагою до вашої історії та досвіду
+          темпі, з увагою до вашої історії та досвіду.
         </blockquote>
-
-        <div className={css.divider}></div>
-
-        <div className={css.btnWrapper}>
-          <Link href="/contact" className={css.btn}>
-            Записатись на сесію →
-          </Link>
-        </div>
       </div>
     </section>
   );

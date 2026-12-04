@@ -65,7 +65,7 @@
   transition: color var(--transition);
 }
 
-.nav a:not(.navCta)::after {
+.nav a::after {
   position: absolute;
   right: 0;
   bottom: -5px;
@@ -78,38 +78,13 @@
   transition: transform var(--transition);
 }
 
-.nav a:not(.navCta):hover {
+.nav a:hover {
   color: var(--color-primary);
 }
 
-.nav a:not(.navCta):hover::after {
+.nav a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-.nav .navCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 21px;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm, 4px);
-  background-color: var(--color-primary);
-  color: var(--color-inverse);
-  font-weight: 500;
-  transition:
-    background-color var(--transition),
-    border-color var(--transition),
-    color var(--transition),
-    transform var(--transition);
-}
-
-.nav .navCta:hover {
-  border-color: var(--color-primary-hover);
-  background-color: var(--color-primary-hover);
-  color: var(--color-inverse);
-  transform: translateY(-1px);
 }
 
 /* Кнопки хедера */
@@ -119,6 +94,39 @@
   flex-shrink: 0;
   align-items: center;
   gap: 14px;
+}
+
+/* Кнопка запису */
+
+.navCta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 21px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.navCta:hover {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
 }
 
 /* Перемикач теми */
@@ -187,7 +195,7 @@
   height: 22px;
 }
 
-/* Іконки меню: за замовчуванням тільки бургер */
+/* Іконки меню */
 
 .navToggle .iconOpen {
   display: block;
@@ -196,8 +204,6 @@
 .navToggle .iconClose {
   display: none;
 }
-
-/* Коли меню відкрите — показуємо хрестик */
 
 .navToggle[aria-expanded="true"] .iconOpen {
   display: none;
@@ -211,6 +217,7 @@
 
 .brand:focus-visible,
 .nav a:focus-visible,
+.navCta:focus-visible,
 .themeToggle:focus-visible,
 .navToggle:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -240,7 +247,7 @@
     font-size: 12px;
   }
 
-  .nav .navCta {
+  .navCta {
     min-height: 40px;
     padding: 0 15px;
   }
@@ -263,8 +270,14 @@
     gap: 0;
   }
 
+  .brand {
+    order: 1;
+  }
+
   .headerActions {
+    order: 2;
     margin-left: auto;
+    gap: 10px;
   }
 
   .navToggle {
@@ -273,6 +286,7 @@
 
   .nav {
     display: none;
+    order: 3;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
@@ -293,16 +307,13 @@
     white-space: normal;
   }
 
-  .nav a:not(.navCta)::after {
+  .nav a::after {
     display: none;
   }
 
-  .nav .navCta {
-    justify-content: center;
-    min-height: 46px;
-    margin-top: 16px;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--color-primary);
+  .navCta {
+    min-height: 40px;
+    padding: 0 15px;
   }
 }
 
@@ -340,6 +351,12 @@
     width: 21px;
     height: 21px;
   }
+
+  .navCta {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
 }
 
 /* Дуже маленькі телефони */
@@ -356,15 +373,20 @@
   .headerActions {
     gap: 6px;
   }
+
+  .navCta {
+    padding: 0 9px;
+    font-size: 11px;
+  }
 }
 
-/* Зменшення анімацій за налаштуваннями користувача */
+/* Зменшення анімацій */
 
 @media (prefers-reduced-motion: reduce) {
   .header,
   .brand,
   .nav a,
-  .nav .navCta,
+  .navCta,
   .themeToggle,
   .navToggle {
     transition: none;

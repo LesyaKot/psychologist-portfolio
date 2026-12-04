@@ -1,11 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import css from "./Faq.module.css";
 
 export default function Faq() {
+  const [openIndex, setOpenIndex] = useState(null);
+
   const faqData = [
     {
       question: "У яких напрямах чи методах ви працюєте?",
       answer:
-        "!!!!!!У своїй практиці я використовую методи з доведеною ефективністю, адаптуючи їх під ваші індивідуальні потреби.",
+        "У своїй практиці я використовую методи з доведеною ефективністю, адаптуючи їх під ваші індивідуальні потреби.",
     },
     {
       question: "Скільки зазвичай триває сесія?",
@@ -24,27 +29,50 @@ export default function Faq() {
     },
   ];
 
-  return (
-    <section className={css.section}>
-      <div className={css.container}>
-        <div className={css.mainInfo}>
-          <h2 className={css.title}>
-            Часті <span className={css.italicWord}>питання</span>{" "}
-          </h2>
-          <p className={css.subtitle}>
-            Перш ніж ми розпочнемо, ось кілька речей, які вам варто знати. Якщо
-            у вас виникнуть інші запитання, будь ласка, сміливо ставте їх під
-            час нашої консультації.
-          </p>
-        </div>
+  const toggleFaq = (index) => {
+    setOpenIndex((current) => (current === index ? null : index));
+  };
 
-        <div className={css.grid}>
-          {faqData.map((faq, index) => (
-            <div key={index} className={css.faqItem}>
-              <h3 className={css.question}>{faq.question}</h3>
-              <p className={css.answer}>{faq.answer}</p>
-            </div>
-          ))}
+  return (
+    <section className={css.section} aria-labelledby="faq-title" id="faq">
+      <div className={css.container}>
+        <p className={css.subtitle}>Питання та відповіді</p>
+        <h2 className={css.title} id="faq-title">
+          Поширені запитання
+        </h2>
+
+        <div className={css.faqList}>
+          {faqData.map((faq, index) => {
+            const isOpen = openIndex === index;
+            const answerId = `faq-answer-${index}`;
+
+            return (
+              <div className={css.faqItem} key={faq.question}>
+                <button
+                  className={css.question}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  onClick={() => toggleFaq(index)}
+                >
+                  <span>{faq.question}</span>
+                  <span className={css.arrow} aria-hidden="true" />
+                </button>
+
+                <div
+                  className={`${css.answerWrapper} ${
+                    isOpen ? css.answerOpen : ""
+                  }`}
+                  id={answerId}
+                  aria-hidden={!isOpen}
+                >
+                  <div className={css.answerInner}>
+                    <p className={css.answer}>{faq.answer}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -38,6 +38,32 @@ export default function Header() {
             Тетяна Колеснікова
           </Link>
 
+          <nav
+            className={`${css.nav} ${isOpen ? css.navOpen : ""}`}
+            id="site-nav"
+            aria-label="Основна навігація"
+          >
+            <Link href="/about" onClick={closeMenu}>
+              Про мене
+            </Link>
+
+            <Link href="/#how-i-work" onClick={closeMenu}>
+              Мій підхід
+            </Link>
+
+            <Link href="/#work-with" onClick={closeMenu}>
+              З чим я працюю
+            </Link>
+
+            <Link href="/cooperation" onClick={closeMenu}>
+              Умови співпраці
+            </Link>
+
+            <Link href="/format" onClick={closeMenu}>
+              Формат зустрічей
+            </Link>
+          </nav>
+
           <div className={css.headerActions}>
             <button
               className={css.themeToggle}
@@ -117,43 +143,15 @@ export default function Header() {
                 />
               </svg>
             </button>
-          </div>
-
-          <nav
-            className={`${css.nav} ${isOpen ? css.navOpen : ""}`}
-            id="site-nav"
-            aria-label="Основна навігація"
-          >
-            <Link href="/about" onClick={closeMenu}>
-              Про мене
-            </Link>
-
-            <Link href="/therapy" onClick={closeMenu}>
-              Мій підхід
-            </Link>
-
-            <Link href="/services" onClick={closeMenu}>
-              З чим я працюю
-            </Link>
-
-            <Link href="/cooperation" onClick={closeMenu}>
-              Умови співпраці
-            </Link>
-
-            <Link href="/format" onClick={closeMenu}>
-              Формат зустрічей
-            </Link>
-
             <a
               href="https://t.me/TetianaK_psychologist"
               className={css.navCta}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={closeMenu}
             >
               Записатися
             </a>
-          </nav>
+          </div>
         </div>
       </div>
     </header>

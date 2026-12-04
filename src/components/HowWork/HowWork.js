@@ -2,8 +2,9 @@ import css from "./HowWork.module.css";
 
 export default function HowWork() {
   return (
-    <div className={css.section}>
+    <div className={css.section} id="how-i-work">
       <div className={css.headerBlock}>
+        <p className={css.subtitle}>Мій підхід</p>
         <h2 className={css.mainTitle}>Як я працюю</h2>
         <div className={css.mainSubtitle}>
           Мені важливо бачити за проблемою передусім людину. Не оцінювати, не

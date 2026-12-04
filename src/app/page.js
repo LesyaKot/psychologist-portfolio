@@ -4,6 +4,9 @@ import ScrollToTop from "@/components/ScrollToTop.js/ScrollToTop";
 import Closing from "@/components/Closing/Closing";
 import HowWork from "@/components/HowWork/HowWork";
 import WorkWith from "@/components/WorkWith/WorkWith";
+import CallToAction from "@/components/CallToAction/CallToAction";
+import Faq from "@/components/Faq/Faq";
+import Psychology from "@/components/Psychology/Psychology";
 
 export default function Home() {
   return (
@@ -41,9 +44,11 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      <Psychology />
       <HowWork />
       <WorkWith />
+      <CallToAction />
+      <Faq />
       <Closing />
       <ScrollToTop />
     </main>

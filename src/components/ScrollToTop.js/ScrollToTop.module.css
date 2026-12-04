@@ -1,36 +1,72 @@
 .scrollTopBtn {
   position: fixed;
-  bottom: 20px;
-  right: 40px;
-  background-color: transparent;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  right: 32px;
+  bottom: 32px;
+  z-index: 900;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 17px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
   cursor: pointer;
-  z-index: 99;
-  transition: all 0.3s ease;
-  animation: fadeIn 0.4s ease forwards;
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .scrollTopBtn:hover {
-  background-color: #ffffff;
-  color: #556b58;
-  border-color: #ffffff;
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+.scrollTopBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.scrollTopBtn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .scrollTopBtn {
+    right: 22px;
+    bottom: 22px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .scrollTopBtn {
+    right: 16px;
+    bottom: 18px;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollTopBtn {
+    transition: none;
   }
 }
