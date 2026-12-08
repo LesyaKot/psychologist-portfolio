@@ -6,7 +6,9 @@ import HowWork from "@/components/HowWork/HowWork";
 import WorkWith from "@/components/WorkWith/WorkWith";
 import CallToAction from "@/components/CallToAction/CallToAction";
 import Faq from "@/components/Faq/Faq";
+import Format from "@/components/Format/Format";
 import Psychology from "@/components/Psychology/Psychology";
+import Reviews from "@/components/Reviews/Reviews";
 
 export default function Home() {
   return (
@@ -48,7 +50,9 @@ export default function Home() {
       <HowWork />
       <WorkWith />
       <CallToAction />
+      <Format />
       <Faq />
+      <Reviews />
       <Closing />
       <ScrollToTop />
     </main>

@@ -59,7 +59,7 @@ export default function Header() {
               Умови співпраці
             </Link>
 
-            <Link href="/format" onClick={closeMenu}>
+            <Link href="/#format" onClick={closeMenu}>
               Формат зустрічей
             </Link>
           </nav>

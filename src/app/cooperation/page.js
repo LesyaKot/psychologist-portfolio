@@ -1,4 +1,5 @@
 import css from "./cooperation.module.css";
+import Image from "next/image";
 
 const conditions = [
   {
@@ -102,6 +103,16 @@ export default function CooperationPage() {
               Щоб наша співпраця була зрозумілою та комфортною, пропоную
               ознайомитися з її основними умовами.
             </p>
+          </div>
+
+          <div className={css.imageWrapper}>
+            <Image
+              src="/notebook.jpeg"
+              alt="Світла затишна кімната з двома кріслами"
+              fill
+              sizes="(max-width: 680px) 340px, (max-width: 900px) 40vw, 420px"
+              className={css.image}
+            />
           </div>
         </header>
 
