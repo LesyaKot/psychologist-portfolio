@@ -8,7 +8,7 @@
 .content {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
@@ -17,7 +17,7 @@
 .subtitle {
   align-self: stretch;
   width: 100%;
-  margin: 0 0 28px;
+  margin: 0 0 36px;
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
@@ -40,29 +40,13 @@
   hyphens: auto;
 }
 
-.signature {
-  align-self: flex-start;
-  margin: 28px 0 0;
-  font-family: var(--font-heading);
-  font-size: 25px;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--color-primary);
-}
-
-.contactLinks {
-  display: flex;
-  justify-content: flex-start;
-  width: 100%;
-  margin-top: 16px;
-}
-
-.button {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: flex-start;
   min-height: 44px;
+  margin-top: 32px;
   padding: 0 21px;
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-sm, 4px);
@@ -81,16 +65,27 @@
     transform var(--transition);
 }
 
-.button:hover {
+.btn:hover {
   border-color: var(--color-primary-hover);
   background-color: var(--color-primary-hover);
   color: var(--color-text-inverse);
   transform: translateY(-1px);
 }
 
-.button:focus-visible {
+.btn:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+.signature {
+  align-self: flex-start;
+  margin: 36px 0 0;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-primary);
 }
 
 @media (max-width: 900px) {
@@ -98,9 +93,21 @@
     padding: 88px 32px 96px;
   }
 
+  .subtitle {
+    margin-bottom: 30px;
+  }
+
   .description {
     font-size: 16px;
     line-height: 1.85;
+  }
+
+  .btn {
+    margin-top: 28px;
+  }
+
+  .signature {
+    margin-top: 32px;
   }
 }
 
@@ -110,27 +117,21 @@
   }
 
   .subtitle {
-    margin-bottom: 22px;
+    margin-bottom: 26px;
   }
 
   .description {
     font-size: 16px;
     line-height: 1.85;
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
+  }
+
+  .btn {
+    margin-top: 26px;
   }
 
   .signature {
-    align-self: center;
-    margin-top: 26px;
+    margin-top: 28px;
     font-size: 23px;
-    text-align: center;
-  }
-
-  .contactLinks {
-    justify-content: center;
-    margin-top: 12px;
   }
 }
 
@@ -139,19 +140,25 @@
     padding: 64px 20px 68px;
   }
 
+  .subtitle {
+    margin-bottom: 22px;
+  }
+
   .description {
     font-size: 15px;
     line-height: 1.8;
   }
 
-  .signature {
-    font-size: 21px;
-  }
-
-  .button {
+  .btn {
     min-height: 38px;
+    margin-top: 24px;
     padding: 0 15px;
     font-size: 12px;
+  }
+
+  .signature {
+    margin-top: 26px;
+    font-size: 21px;
   }
 }
 
@@ -167,7 +174,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .closing,
+  .btn {
     transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
   }
 }

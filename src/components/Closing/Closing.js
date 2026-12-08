@@ -10,9 +10,8 @@ export default function Closing() {
     >
       <div className={css.content}>
         <p className={css.subtitle}>На завершення</p>
-        {/* <h2>На завершення</h2> */}
 
-        <p>
+        <p className={css.description}>
           Я вірю, що психологічна робота починається з можливості бути почутим і
           прийнятим. Тут не потрібно бути правильними, сильними, зручними чи
           мати готові відповіді на всі запитання. Можна приходити з
@@ -20,6 +19,15 @@ export default function Closing() {
           щось у житті хочеться змінити. Ми будемо досліджувати це разом — у
           вашому темпі, з повагою до вашого досвіду та особистих меж.
         </p>
+
+        <a
+          href="https://t.me/TetianaK_psychologist"
+          className={css.btn}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Написати в телеграм
+        </a>
 
         <p className={css.signature}>Дякую за довіру.</p>
 
